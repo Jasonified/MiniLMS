@@ -394,12 +394,28 @@
                 transition: none !important
             }
         }
+
+        .brand-logo-img {
+            display: block;
+            width: 185px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 680px) {
+            .brand-logo-img {
+                width: 140px;
+            }
+        }
     </style>
+    <link rel="icon" type="image/x-icon" href="../Branding/Images/favicon.ico" />
 </head>
 <body>
     <form id="form1" runat="server">
         <div class="page">
-            <header class="topbar"><a href="../Default.aspx" class="brand"><span class="brand-mark">M</span>MiniLMS</a><nav class="toplinks"><a href="../Default.aspx">Home</a><a class="outline" href="Login.aspx">Sign In</a></nav>
+            <header class="topbar">
+                <a href="../Default.aspx" class="brand">
+                    <img class="brand-logo-img" src="../Branding/Images/minilms-horizontal.png" alt="MiniLMS - Learning Management System" /></a><nav class="toplinks"><a href="../Default.aspx">Home</a><a class="outline" href="Login.aspx">Sign In</a></nav>
             </header>
             <div class="decor left" aria-hidden="true">
                 <svg viewBox="0 0 270 280" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -410,7 +426,8 @@
                     <circle cx="210" cy="120" r="5" stroke="#96afc7" stroke-width="2" />
                     <path d="M170 220h75v45h-75z" fill="#e4edf7" />
                     <path d="M183 233h48m-48 12h31" stroke="#9db3c9" stroke-width="2" />
-                </svg></div>
+                </svg>
+            </div>
             <div class="decor right" aria-hidden="true">
                 <svg viewBox="0 0 270 280" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20 55q20-35 40 0t40 0t40 0" stroke="#a4b9cd" stroke-width="2" />
@@ -420,14 +437,16 @@
                     <rect x="24" y="193" width="105" height="64" rx="6" fill="#dbe7f4" />
                     <path d="M44 212h63m-63 15h42" stroke="#91acc6" stroke-width="2" />
                     <circle cx="224" cy="218" r="6" stroke="#96afc7" stroke-width="2" />
-                </svg></div>
+                </svg>
+            </div>
             <div class="circle one"></div>
             <div class="circle two"></div>
             <div class="dots"></div>
             <div class="dash"></div>
             <main class="content">
                 <section class="auth-card register" aria-labelledby="page-heading">
-                    <div class="heading"><span class="eyebrow">MINILMS ACCOUNT ACCESS</span><h1 id="page-heading">Create your account</h1>
+                    <div class="heading">
+                        <span class="eyebrow">MINILMS ACCOUNT ACCESS</span><h1 id="page-heading">Create your account</h1>
                         <p>Register for access to the MiniLMS learning platform.</p>
                     </div>
                     <div class="note">New accounts require administrator approval before you can sign in.</div>

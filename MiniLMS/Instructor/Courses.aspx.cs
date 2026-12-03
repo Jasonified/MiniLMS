@@ -206,7 +206,71 @@ namespace MiniLMS
             lblSelectedCourse.Text = Server.HtmlEncode(
                 Convert.ToString(table.Rows[0]["CourseTitle"]));
 
+            // Keep the selected course's publication controls synchronized.
+            bool published = false;
+            if (table.Columns.Contains("CoursePublished") &&
+                table.Rows[0]["CoursePublished"] != DBNull.Value)
+            {
+                published = Convert.ToBoolean(table.Rows[0]["CoursePublished"]);
+            }
+            else
+            {
+                // Fallback if WebOne does not return the publication column.
+                DataTable courses = GetProcedureData("dbo.EInstructorCourses_Web",
+                    IntParam("@InstructorID", InstructorID));
+                foreach (DataRow course in courses.Rows)
+                {
+                    if (Convert.ToInt32(course["CourseID"]) == courseID)
+                    {
+                        published = Convert.ToBoolean(course["CoursePublished"]);
+                        break;
+                    }
+                }
+            }
+            SetWorkspacePublishStatus(published);
             return true;
+        }
+
+        private void SetWorkspacePublishStatus(bool published)
+        {
+            lblWorkspacePublishStatus.Text = published ? "Published" : "Unpublished";
+            lblWorkspacePublishStatus.CssClass = published
+                ? "course-status published" : "course-status unpublished";
+            btnWorkspacePublish.Text = published ? "Unpublish" : "Publish";
+        }
+
+        protected void btnWorkspacePublish_Click(object sender, EventArgs e)
+        {
+            int courseID = ParseID(hfCourseID.Value);
+            if (courseID == 0 || !LoadSelectedCourse(courseID))
+            {
+                ShowError("Course not found or access denied.");
+                return;
+            }
+
+            bool publish = btnWorkspacePublish.Text == "Publish";
+            try
+            {
+                ExecuteLoggedProcedure("dbo.EInstructorCourses_WebSave",
+                    publish ? "PUBLISH_COURSE" : "UNPUBLISH_COURSE",
+                    "Course", courseID,
+                    publish ? "Instructor published course #" + courseID
+                            : "Instructor unpublished course #" + courseID,
+                    IntParam("@CourseID", courseID),
+                    IntParam("@InstructorID", InstructorID),
+                    new SqlParameter("@CoursePublished", SqlDbType.Bit) { Value = publish });
+                LoadSelectedCourse(courseID);
+                LoadCourses();
+                pnlCourseList.Visible = false;
+                pnlCourseWorkspace.Visible = true;
+                lblWorkspaceCourse.Text = lblSelectedCourse.Text;
+                ShowSuccess(publish ? "Course published successfully."
+                                    : "Course unpublished successfully.");
+            }
+            catch (SqlException)
+            {
+                ShowError("Unable to update course publication status.");
+            }
         }
 
         protected void gvCourses_RowCommand(object sender, GridViewCommandEventArgs e)
@@ -513,6 +577,7 @@ namespace MiniLMS
                         ResetLessonEditor();
                     }
 
+                    // Refresh after clearing the deleted module selection.
                     pnlModules.Visible = true;
                     ShowSuccess("Module deleted successfully.");
                 }
@@ -1110,6 +1175,7 @@ namespace MiniLMS
         }
 
 
+
         // =========================================
         // PHASE 2: MODULE ASSIGNMENTS
         // =========================================
@@ -1313,6 +1379,11 @@ namespace MiniLMS
                 Convert.ToDecimal(selected.Rows[0]["Grade"]).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
             txtSubmissionFeedback.Text = Convert.ToString(selected.Rows[0]["Feedback"]);
             lblGradeStudent.Text = Server.HtmlEncode(Convert.ToString(selected.Rows[0]["StudentName"]));
+            DataTable ownedAssignment = ReadOwnedAssignment(assignmentID);
+            if (ownedAssignment.Rows.Count == 0) { ShowError("Assignment access denied."); return; }
+            decimal maxScore = Convert.ToDecimal(ownedAssignment.Rows[0]["MaxScore"]);
+            lblGradeMaxScore.Text = maxScore.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+            pnlAssignments.Visible = true;
             pnlGradeSubmission.Visible = true;
             pnlAssignmentSubmissions.Visible = true;
         }
@@ -1322,11 +1393,29 @@ namespace MiniLMS
             if (!CanManageAssignmentModule()) { ShowError("Module access denied."); return; }
             int assignmentID = ParseID(hfViewAssignmentID.Value);
             int submissionID = ParseID(hfGradeSubmissionID.Value);
+            if (assignmentID == 0 || submissionID == 0)
+            { ShowError("Select a submission first."); return; }
+
+            DataTable ownedAssignment = ReadOwnedAssignment(assignmentID);
+            if (ownedAssignment.Rows.Count == 0)
+            { ShowError("Assignment access denied."); return; }
+
+            decimal maxScore = Convert.ToDecimal(ownedAssignment.Rows[0]["MaxScore"]);
             decimal grade;
-            if (assignmentID == 0 || submissionID == 0 || ReadOwnedAssignment(assignmentID).Rows.Count == 0 ||
-                !decimal.TryParse(txtSubmissionGrade.Text, System.Globalization.NumberStyles.Number,
-                    System.Globalization.CultureInfo.InvariantCulture, out grade) || grade < 0 || grade > 100)
-            { ShowError("Enter a grade between 0 and 100."); return; }
+            if (!decimal.TryParse(txtSubmissionGrade.Text,
+                    System.Globalization.NumberStyles.AllowDecimalPoint | System.Globalization.NumberStyles.AllowLeadingSign,
+                    System.Globalization.CultureInfo.InvariantCulture, out grade) ||
+                grade < 0 || grade > maxScore || grade > 999.99m ||
+                decimal.Round(grade, 2) != grade)
+            {
+                ShowError("Enter a grade from 0 to " +
+                    Math.Min(maxScore, 999.99m).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) +
+                    " (maximum 2 decimal places).");
+                pnlAssignments.Visible = true;
+                pnlAssignmentSubmissions.Visible = true;
+                pnlGradeSubmission.Visible = true;
+                return;
+            }
             try
             {
                 ExecuteLoggedProcedure("dbo.EAssignmentSubmissions_WebSave",
@@ -1343,7 +1432,13 @@ namespace MiniLMS
                 pnlAssignmentSubmissions.Visible = true;
                 ShowSuccess("Grade and feedback saved.");
             }
-            catch (SqlException) { ShowError("Could not save grade. Check submission access and grade limit."); }
+            catch (SqlException)
+            {
+                pnlAssignments.Visible = true;
+                pnlAssignmentSubmissions.Visible = true;
+                pnlGradeSubmission.Visible = true;
+                ShowError("Could not save grade. Check submission access and grade limit.");
+            }
         }
 
         protected void btnCancelSubmissionGrade_Click(object sender, EventArgs e)

@@ -1,5 +1,4 @@
-﻿
-<%@ Master Language="C#" AutoEventWireup="true"
+﻿<%@ Master Language="C#" AutoEventWireup="true"
     CodeBehind="Site.master.cs"
     Inherits="MiniLMS.SiteMaster" %>
 
@@ -8,11 +7,14 @@
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
+        content="width=device-width, initial-scale=1.0" />
+
     <title><%: Page.Title %> | MiniLMS</title>
 
     <style type="text/css">
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -21,6 +23,10 @@
             background: #f5f7fb;
             color: #183451;
         }
+
+        /* ==========================================
+           TOP NAVIGATION
+        ========================================== */
 
         .topbar {
             position: sticky;
@@ -41,6 +47,7 @@
             align-items: center;
             gap: 36px;
             min-width: 0;
+            flex: 1;
         }
 
         .brand {
@@ -49,56 +56,171 @@
             font-weight: 800;
             text-decoration: none;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
-        .brand span { color: #61a9f5; }
+            .brand span {
+                color: #61a9f5;
+            }
+
+        .brand-logo {
+            display: block;
+            width: 168px;
+            max-width: 100%;
+            height: auto;
+            background: #fff;
+            border-radius: 7px;
+            padding: 4px 6px;
+        }
+
+        @media (max-width: 600px) {
+            .brand-logo {
+                width: 122px;
+                padding: 3px 4px;
+            }
+        }
+
+        /* ==========================================
+           NAVIGATION LINKS
+        ========================================== */
 
         .nav {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 6px;
+            min-width: 0;
+            overflow: visible;
         }
 
-        .nav a {
-            display: inline-flex;
-            align-items: center;
-            padding: 10px 15px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: #d6e4f2;
-            font-size: 13px;
-            font-weight: 600;
-            white-space: nowrap;
+            .nav > a {
+                display: inline-flex;
+                align-items: center;
+                padding: 10px 15px;
+                border-radius: 8px;
+                text-decoration: none;
+                color: #d6e4f2;
+                font-size: 13px;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+
+                .nav > a:hover {
+                    background: #244a70;
+                    color: white;
+                }
+
+                .nav > a.active {
+                    background: #28598e;
+                    color: white;
+                }
+
+        /* ==========================================
+           ADMIN REPORTS DROPDOWN
+        ========================================== */
+
+        .nav-reports {
+            position: relative;
+            display: inline-block;
+            flex-shrink: 0;
         }
 
-        .nav a:hover {
-            background: #244a70;
-            color: white;
+            .nav-reports > summary {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 15px;
+                border-radius: 8px;
+                color: #d6e4f2;
+                font-size: 13px;
+                font-weight: 600;
+                cursor: pointer;
+                list-style: none;
+                white-space: nowrap;
+                user-select: none;
+            }
+
+                .nav-reports > summary::-webkit-details-marker {
+                    display: none;
+                }
+
+                .nav-reports > summary::marker {
+                    content: "";
+                }
+
+                .nav-reports > summary:hover,
+                .nav-reports[open] > summary,
+                .nav-reports > summary.active {
+                    background: #28598e;
+                    color: white;
+                }
+
+        .nav-reports-arrow {
+            font-size: 12px;
+            transition: transform 0.2s ease;
         }
 
-        .nav a.active {
-            background: #28598e;
-            color: white;
+        .nav-reports[open] .nav-reports-arrow {
+            transform: rotate(180deg);
         }
+
+        /* Dropdown appears below the Reports link */
+
+        .nav-reports-menu {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            width: 240px;
+            max-height: none;
+            overflow: visible;
+            padding: 8px;
+            background: #ffffff;
+            border: 1px solid #e1e9f2;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(16,46,80,0.18);
+            z-index: 9999;
+        }
+
+            .nav-reports-menu a {
+                display: block;
+                width: 100%;
+                padding: 11px 12px;
+                border-radius: 7px;
+                color: #183451;
+                font-size: 13px;
+                font-weight: 600;
+                text-decoration: none;
+                white-space: nowrap;
+            }
+
+                .nav-reports-menu a:hover,
+                .nav-reports-menu a.active {
+                    background: #eaf2fb;
+                    color: #174b7e;
+                }
+
+        /* ==========================================
+           ACCOUNT DROPDOWN
+        ========================================== */
 
         .nav-account {
             position: relative;
             flex-shrink: 0;
         }
 
-        .nav-account summary {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            padding: 7px 10px;
-            border-radius: 9px;
-            list-style: none;
-            cursor: pointer;
-        }
+            .nav-account summary {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                padding: 7px 10px;
+                border-radius: 9px;
+                list-style: none;
+                cursor: pointer;
+            }
 
-        .nav-account summary:hover {
-            background: #244a70;
-        }
+                .nav-account summary:hover {
+                    background: #244a70;
+                }
 
         .nav-avatar {
             width: 36px;
@@ -112,11 +234,11 @@
             font-weight: 800;
         }
 
-        .nav-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+            .nav-avatar img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
 
         .nav-user {
             display: flex;
@@ -125,17 +247,17 @@
             max-width: 180px;
         }
 
-        .nav-user strong {
-            font-size: 12px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
+            .nav-user strong {
+                font-size: 12px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
 
-        .nav-user small {
-            font-size: 11px;
-            color: #c6d8ed;
-        }
+            .nav-user small {
+                font-size: 11px;
+                color: #c6d8ed;
+            }
 
         .nav-dropdown {
             position: absolute;
@@ -158,16 +280,16 @@
             border-bottom: 1px solid #edf1f6;
         }
 
-        .dropdown-caption strong {
-            display: block;
-            font-size: 13px;
-        }
+            .dropdown-caption strong {
+                display: block;
+                font-size: 13px;
+            }
 
-        .dropdown-caption small {
-            display: block;
-            color: #72849a;
-            margin-top: 4px;
-        }
+            .dropdown-caption small {
+                display: block;
+                color: #72849a;
+                margin-top: 4px;
+            }
 
         .dropdown-link,
         .logout-button {
@@ -186,15 +308,21 @@
             cursor: pointer;
         }
 
-        .dropdown-link:hover {
-            background: #f0f5fc;
+            .dropdown-link:hover {
+                background: #f0f5fc;
+            }
+
+        .logout-button {
+            color: #b43f46;
         }
 
-        .logout-button { color: #b43f46; }
+            .logout-button:hover {
+                background: #fff0f1;
+            }
 
-        .logout-button:hover {
-            background: #fff0f1;
-        }
+        /* ==========================================
+           MAIN CONTENT
+        ========================================== */
 
         .main {
             min-height: calc(100vh - 72px);
@@ -208,40 +336,97 @@
             margin: 0;
         }
 
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
+        @media screen and (max-width: 1000px) {
+
+            .nav-left {
+                gap: 15px;
+            }
+
+            .nav {
+                overflow: visible;
+            }
+        }
+
         @media screen and (max-width: 760px) {
+
             .topbar {
                 padding: 12px 15px;
                 gap: 8px;
             }
 
-            .nav-left { gap: 13px; }
-            .brand { font-size: 17px; }
-            .nav { gap: 0; }
+            .nav-left {
+                gap: 13px;
+            }
 
-            .nav a {
+            .brand {
+                font-size: 17px;
+            }
+
+            .nav {
+                gap: 0;
+                overflow: visible;
+            }
+
+                .nav > a {
+                    padding: 9px 7px;
+                    font-size: 11px;
+                }
+
+            .nav-reports > summary {
                 padding: 9px 7px;
                 font-size: 11px;
             }
 
-            .nav-user { display: none; }
+            .nav-reports-menu {
+                width: 210px;
+            }
 
-            .nav-account summary { padding: 5px; }
+            .nav-user {
+                display: none;
+            }
+
+            .nav-account summary {
+                padding: 5px;
+            }
 
             .nav-avatar {
                 width: 32px;
                 height: 32px;
             }
 
-            .main { padding: 25px 16px 48px; }
+            .main {
+                padding: 25px 16px 48px;
+            }
         }
 
         @media screen and (max-width: 420px) {
-            .brand { font-size: 15px; }
-            .nav-left { gap: 7px; }
 
-            .nav a {
+            .brand {
+                font-size: 15px;
+            }
+
+            .nav-left {
+                gap: 7px;
+            }
+
+            .nav > a {
                 padding: 8px 5px;
                 font-size: 10px;
+            }
+
+            .nav-reports > summary {
+                padding: 8px 5px;
+                font-size: 10px;
+            }
+
+            .nav-reports-menu {
+                left: auto;
+                right: 0;
+                width: 210px;
             }
         }
     </style>
@@ -249,61 +434,147 @@
     <asp:ContentPlaceHolder
         ID="HeadContent"
         runat="server" />
+
+    <link rel="icon" type="image/x-icon" href="<%= ResolveUrl("~/Images/Branding/favicon.ico") %>" />
 </head>
 
 <body>
+
     <form id="form1"
-          runat="server"
-          enctype="multipart/form-data">
+        runat="server"
+        enctype="multipart/form-data">
 
         <asp:ScriptManager
             ID="ScriptManager1"
             runat="server" />
 
+        <!-- ======================================
+             TOP NAVIGATION
+        ======================================= -->
+
         <header class="topbar">
+
             <div class="nav-left">
+
+                <!-- Brand -->
                 <a class="brand"
-                   href="<%= ResolveUrl("~/") %>">
-                    Mini<span>LMS</span>
+                    href="<%= ResolveUrl("~/") %>">
+                    <img src="<%= ResolveUrl("~/Branding/Images/minilms-horizontal.png") %>" alt="MiniLMS - Learning Management System" class="brand-logo" />
                 </a>
 
+                <!-- Navigation -->
                 <nav class="nav"
-                     aria-label="Main navigation">
+                    aria-label="Main navigation">
 
+                    <!-- Dashboard -->
                     <asp:HyperLink
                         ID="lnkDashboard"
                         runat="server"
                         Text="Dashboard" />
 
+                    <!-- Admin: Users -->
                     <asp:HyperLink
                         ID="lnkUsers"
                         runat="server"
                         Text="Users"
                         Visible="false" />
 
+                    <!-- Courses -->
                     <asp:HyperLink
                         ID="lnkCourses"
                         runat="server"
                         Text="Courses" />
 
-                    <!-- Admin-only Activity Logs -->
-                    <asp:HyperLink
-                        ID="lnkActivityLogs"
+                    <!-- ==================================
+                         ADMIN REPORTS DROPDOWN
+                    =================================== -->
+
+                    <details id="adminReportsMenu"
                         runat="server"
-                        Text="Activity Logs"
+                        class="nav-reports"
+                        visible="false">
+
+                        <summary id="adminReportsToggle"
+                            runat="server">
+                            Reports
+
+                           
+
+                            <span class="nav-reports-arrow"
+                                aria-hidden="true">&#9662;
+                            </span>
+
+                        </summary>
+
+                        <div class="nav-reports-menu">
+
+                            <!-- Activity Logs -->
+                            <asp:HyperLink
+                                ID="lnkActivityLogs"
+                                runat="server"
+                                Text="Activity Logs"
+                                Visible="false" />
+
+                            <!-- Admin Grade Reports -->
+                            <asp:HyperLink
+                                ID="lnkAdminGradeReports"
+                                runat="server"
+                                Text="Grade Reports"
+                                Visible="false" />
+
+                            <!-- Admin Course Grade Summary -->
+                            <asp:HyperLink
+                                ID="lnkAdminGradeSummary"
+                                runat="server"
+                                Text="Grade Summary"
+                                Visible="false" />
+
+                            <!-- User Account Reports -->
+                            <asp:HyperLink
+                                ID="lnkUserAccountReports"
+                                runat="server"
+                                Text="User Account Reports"
+                                Visible="false" />
+
+                        </div>
+
+                    </details>
+
+                    <!-- Instructor and Student Reports -->
+                    <asp:HyperLink
+                        ID="lnkGradeReports"
+                        runat="server"
+                        Text="Grade Reports"
                         Visible="false" />
 
+                    <!-- Instructor Course Grade Summary -->
+                    <asp:HyperLink
+                        ID="lnkGradeSummary"
+                        runat="server"
+                        Text="Grade Summary"
+                        Visible="false" />
+
+                    <!-- Hidden Profile Navigation -->
                     <asp:HyperLink
                         ID="lnkProfileNav"
                         runat="server"
-                        Text="Profile" />
+                        Text="Profile"
+                        Visible="false" />
 
                 </nav>
+
             </div>
 
+            <!-- ======================================
+                 ACCOUNT DROPDOWN
+            ======================================= -->
+
             <details class="nav-account">
+
                 <summary aria-label="Open account menu">
+
                     <span class="nav-avatar">
+
                         <asp:Image
                             ID="imgNavProfile"
                             runat="server"
@@ -313,9 +584,11 @@
                         <asp:Literal
                             ID="litAvatar"
                             runat="server" />
+
                     </span>
 
                     <span class="nav-user">
+
                         <strong>
                             <asp:Label
                                 ID="lblNavName"
@@ -327,13 +600,17 @@
                                 ID="lblNavRole"
                                 runat="server" />
                         </small>
+
                     </span>
 
                     <span>⌄</span>
+
                 </summary>
 
                 <div class="nav-dropdown">
+
                     <div class="dropdown-caption">
+
                         <strong>
                             <asp:Label
                                 ID="lblDropdownName"
@@ -345,6 +622,7 @@
                                 ID="lblDropdownRole"
                                 runat="server" />
                         </small>
+
                     </div>
 
                     <asp:HyperLink
@@ -359,18 +637,32 @@
                         Text="Logout"
                         CssClass="logout-button"
                         CausesValidation="false"
+                        UseSubmitBehavior="false"
                         OnClick="btnMasterLogout_Click" />
+
                 </div>
+
             </details>
+
         </header>
 
+        <!-- ======================================
+             PAGE CONTENT
+        ======================================= -->
+
         <main class="main">
+
             <div class="main-content">
+
                 <asp:ContentPlaceHolder
                     ID="MainContent"
                     runat="server" />
+
             </div>
+
         </main>
+
     </form>
+
 </body>
 </html>

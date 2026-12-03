@@ -132,6 +132,24 @@ namespace MiniLMS
         protected global::System.Web.UI.WebControls.Label lblWorkspaceCourse;
 
         /// <summary>
+        /// lblWorkspacePublishStatus control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblWorkspacePublishStatus;
+
+        /// <summary>
+        /// btnWorkspacePublish control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnWorkspacePublish;
+
+        /// <summary>
         /// btnBackToCourses control.
         /// </summary>
         /// <remarks>
@@ -499,6 +517,15 @@ namespace MiniLMS
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblGradeStudent;
+
+        /// <summary>
+        /// lblGradeMaxScore control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblGradeMaxScore;
 
         /// <summary>
         /// txtSubmissionGrade control.

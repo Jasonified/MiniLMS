@@ -658,12 +658,19 @@
         }
 
         .student-grade-feedback {
-            margin-top: 10px;
+            margin-top: 12px;
             font-size: 13px;
             color: #435b74;
             white-space: pre-wrap;
-            overflow-wrap: anywhere
+            overflow-wrap: anywhere;
+            text-align: left;
         }
+
+            .student-grade-feedback .student-grade-heading {
+                display: block;
+                text-align: left;
+                margin-bottom: 8px;
+            }
 
         .student-grade-status {
             display: inline-block;
@@ -1198,6 +1205,246 @@
                 display: none
             }
         }
+
+        /* Guided Learning Workspace redesign: presentation only. */
+        .student-course-details {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .student-course-banner {
+            min-height: 0;
+            padding: 24px 30px;
+            margin-bottom: 22px;
+            border-radius: 15px;
+            background: linear-gradient(115deg,#12365f,#1c568c);
+        }
+
+        .student-banner-eyebrow {
+            margin-bottom: 7px;
+        }
+
+        .student-banner-title {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .student-banner-description {
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 920px;
+        }
+
+        .student-course-meta {
+            margin-top: 12px;
+        }
+
+        .student-section-header {
+            margin: 12px 0 18px;
+        }
+
+            .student-section-header h2 {
+                font-size: 19px;
+            }
+
+            .student-section-header p {
+                font-size: 12px;
+            }
+
+        .lms-workspace {
+            grid-template-columns: minmax(260px, 340px) minmax(0,1fr);
+            gap: 20px;
+        }
+
+        .lms-navigation {
+            position: sticky;
+            top: 90px;
+            max-height: calc(100vh - 110px);
+            padding: 20px 15px;
+        }
+
+        .lms-navigation-title {
+            padding: 0 5px 13px;
+            margin: 0;
+            border-bottom: 1px solid #e8eef5;
+        }
+
+        .lms-navigation-subtitle {
+            font-size: 12px;
+            color: #7b8ca1;
+            padding: 11px 5px 4px;
+            line-height: 1.5;
+        }
+
+        .lms-module-heading {
+            background: #f3f7fc;
+            border: 1px solid #e4ecf5;
+            padding: 14px 12px;
+            font-size: 13px;
+        }
+
+            .lms-module-heading[aria-expanded=true] {
+                background: #eaf3ff;
+                border-color: #bcd7f2;
+            }
+
+        .lms-module-children {
+            padding: 5px 0 10px 9px;
+        }
+
+        .lms-nav-item {
+            font-size: 12px;
+            padding: 12px;
+            border-left: 3px solid transparent;
+        }
+
+            .lms-nav-item.active {
+                background: #e9f3ff;
+                border-left-color: #2369b5;
+            }
+
+        .lms-reading-pane {
+            min-height: 550px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .lms-reading-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 20px 26px;
+            border-bottom: 1px solid #e8eef5;
+            background: #fbfdff;
+        }
+
+        .lms-reading-location {
+            color: #69809b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .lms-step-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lms-step-btn {
+            padding: 9px 14px;
+            border: 1px solid #ccdbeb;
+            background: white;
+            color: #1a568f;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+            .lms-step-btn.next {
+                background: #2369b5;
+                color: white;
+                border-color: #2369b5;
+            }
+
+            .lms-step-btn:disabled {
+                opacity: .4;
+                cursor: not-allowed;
+            }
+
+        .lms-selected-content {
+            padding: 28px;
+        }
+
+            .lms-selected-content .student-lesson-header {
+                padding-bottom: 23px;
+            }
+
+            .lms-selected-content .student-lesson-title {
+                font-size: 23px;
+            }
+
+            .lms-selected-content .student-lesson-description {
+                font-size: 14px;
+                line-height: 1.85;
+            }
+
+            .lms-selected-content .student-lesson-materials {
+                margin-top: 12px;
+            }
+
+            .lms-selected-content .student-assignment-title {
+                font-size: 23px;
+            }
+
+            .lms-selected-content .student-assignment-desc {
+                margin: 16px 0;
+            }
+
+        .lms-reading-footer {
+            border-top: 1px solid #e8eef5;
+            padding: 15px 26px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            background: #fbfdff;
+        }
+
+            .lms-reading-footer .lms-step-btn {
+                min-width: 112px;
+            }
+
+        .lms-empty-selection {
+            padding: 75px 20px;
+        }
+
+        .lms-course-cards tbody tr {
+            transition: border-color .15s,box-shadow .15s;
+        }
+
+            .lms-course-cards tbody tr:hover {
+                border-color: #a8c8e9;
+                box-shadow: 0 6px 20px rgba(23,55,94,.07);
+            }
+
+        @media(max-width:950px) {
+            .lms-workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .lms-navigation {
+                position: static;
+                max-height: 360px;
+                overflow-y: auto;
+            }
+        }
+
+        @media(max-width:600px) {
+            .student-course-banner {
+                padding: 22px 18px;
+            }
+
+            .student-banner-title {
+                font-size: 22px;
+            }
+
+            .lms-reading-top {
+                padding: 15px;
+            }
+
+            .lms-selected-content {
+                padding: 17px;
+            }
+
+            .lms-reading-footer {
+                padding: 13px 15px;
+            }
+
+            .lms-selected-content .student-lesson-title {
+                font-size: 19px;
+            }
+        }
     </style>
 
     <script runat="server">
@@ -1268,6 +1515,12 @@
                         <div class="student-course-meta">
                             Instructor:
                        
+                           
+
+                           
+
+
+
                             <asp:Label ID="lblInstructor"
                                 runat="server" />
                         </div>
@@ -1285,9 +1538,17 @@
                 <div class="lms-workspace">
                     <aside class="lms-navigation" aria-label="Course module navigation">
                         <div class="lms-navigation-title">Course Content</div>
+                        <div class="lms-navigation-subtitle">Step 1: Choose a module, then select a lesson or assignment.</div>
                         <div id="lmsModuleNavigation" class="lms-navigation-items"></div>
                     </aside>
                     <section class="lms-reading-pane" aria-label="Selected lesson or assignment">
+                        <div class="lms-reading-top">
+                            <span id="lmsReadingLocation" class="lms-reading-location">Choose a lesson or assignment</span>
+                            <div class="lms-step-actions">
+                                <button type="button" id="lmsPrevTop" class="lms-step-btn">&#8592; Previous</button>
+                                <button type="button" id="lmsNextTop" class="lms-step-btn next">Next &#8594;</button>
+                            </div>
+                        </div>
                         <div id="lmsSelectedContent" class="lms-selected-content">
                             <div class="lms-empty-selection">Select a lesson or assignment from the course content panel.</div>
                         </div>
@@ -1317,7 +1578,8 @@
                                 <div class="student-lesson-list">
                                     <div class="student-module-content-heading">
                                         <span class="student-content-symbol">01</span>
-                                        <div><strong>Lessons &amp; Reading Materials</strong><p>Read the lesson and download its resources.</p>
+                                        <div>
+                                            <strong>Lessons &amp; Reading Materials</strong><p>Read the lesson and download its resources.</p>
                                         </div>
                                     </div>
 
@@ -1335,12 +1597,16 @@
                                                         aria-hidden="true">
                                                         &#9636;
                                            
+                                                   
+                                                   
                                                     </div>
 
                                                     <div>
                                                         <div class="student-lesson-caption">
                                                             Course Lesson
                                                
+                                                       
+                                                       
                                                         </div>
 
                                                         <div class="student-lesson-title">
@@ -1358,6 +1624,8 @@
                                                             <span class="student-heading-accent"></span>
                                                             About this Lesson
                                                
+                                                       
+                                                       
                                                         </div>
 
                                                         <div class="student-lesson-description">
@@ -1373,12 +1641,16 @@
                                                         <div class="student-materials-heading">
                                                             Reading Materials
                                                
+                                                       
+                                                       
                                                         </div>
 
                                                         <div class="student-materials-description">
                                                             Download the attached PDF files
                                                     to read or review this lesson.
                                                
+                                                       
+                                                       
                                                         </div>
 
                                                         <asp:Repeater ID="rptMaterials"
@@ -1393,6 +1665,8 @@
                                                                         <div class="student-pdf-icon">
                                                                             PDF
                                                                
+                                                                       
+                                                                       
                                                                         </div>
 
                                                                         <div>
@@ -1404,6 +1678,8 @@
                                                                             <div class="student-material-type">
                                                                                 PDF Document
                                                                    
+                                                                           
+                                                                           
                                                                             </div>
 
                                                                         </div>
@@ -1450,7 +1726,8 @@
                                     <section class="student-assignment-section">
                                         <div class="student-module-content-heading">
                                             <span class="student-content-symbol">02</span>
-                                            <div><strong>Assignments &amp; Grades</strong><p>Submit your work, check grading status, and read instructor feedback.</p>
+                                            <div>
+                                                <strong>Assignments &amp; Grades</strong><p>Submit your work, check grading status, and read instructor feedback.</p>
                                             </div>
                                         </div>
                                         <asp:Repeater ID="rptAssignments" runat="server" OnItemDataBound="rptAssignments_ItemDataBound">
@@ -1467,7 +1744,7 @@
                                                         <div class="student-grade-heading">Instructor Evaluation</div>
                                                         <asp:Label ID="lblGradeScore" runat="server" CssClass="student-grade-score" />
                                                         <div class="student-grade-feedback">
-                                                            <strong>Instructor feedback</strong>
+                                                            <div class="student-grade-heading">Instructor Feedback</div>
                                                             <asp:Label ID="lblGradeFeedback" runat="server" />
                                                         </div>
                                                     </asp:Panel>
@@ -1520,6 +1797,8 @@
                     <p>
                         This course has no available modules.
                
+                   
+                   
                     </p>
 
                 </asp:Panel>
@@ -1574,6 +1853,8 @@
                 <asp:Panel ID="pnlNoAssignedCourses" runat="server" Visible="false" CssClass="student-directory-empty">
                     No published courses have been assigned to you yet.
                
+               
+               
                 </asp:Panel>
                 <p id="studentSearchEmpty" class="student-directory-empty" style="display: none">No courses match your search.</p>
             </section>
@@ -1607,50 +1888,72 @@
 
 
     <script type="text/javascript">
-        // Client-side workspace: reorganize already rendered content without changing ASP.NET IDs or events.
+        // Reorganize rendered controls only. Never clone submission controls.
         (function () {
             var source = document.getElementById('lmsOriginalModules');
             var navigation = document.getElementById('lmsModuleNavigation');
             var reading = document.getElementById('lmsSelectedContent');
+            var locationLabel = document.getElementById('lmsReadingLocation');
             if (!source || !navigation || !reading) return;
+
             var modules = source.querySelectorAll('.student-module-workspace');
             var entries = [];
             var courseKey = new URLSearchParams(window.location.search).get('CourseID') || 'course';
             var storageKey = 'MiniLMS_workspace_selected_' + courseKey;
             var selectedKey = '';
             try { selectedKey = sessionStorage.getItem(storageKey) || ''; } catch (e) { }
-            var activeButton = null;
-            var currentNode = null;
-            var currentHome = null;
-            function show(entry, button) {
+            var currentNode = null, currentHome = null, activeButton = null, activeIndex = -1;
+            var previousButtons = [document.getElementById('lmsPrevTop'), document.getElementById('lmsPrevBottom')];
+            var nextButtons = [document.getElementById('lmsNextTop'), document.getElementById('lmsNextBottom')];
+
+            function show(index) {
+                if (index < 0 || index >= entries.length) return;
+                var entry = entries[index];
                 if (currentNode && currentHome) currentHome.appendChild(currentNode);
-                reading.innerHTML = '';
+                // Move, don't copy: ASP.NET FileUpload and Button IDs remain intact.
+                reading.replaceChildren();
                 currentNode = entry.node;
                 currentHome = entry.home;
-                reading.appendChild(entry.node);
+                reading.appendChild(currentNode);
                 if (activeButton) activeButton.classList.remove('active');
-                activeButton = button;
-                button.classList.add('active');
+                activeButton = entry.button;
+                activeButton.classList.add('active');
+                activeIndex = index;
+                entry.children.hidden = false;
+                entry.heading.setAttribute('aria-expanded', 'true');
+                entry.arrow.textContent = '⌄';
+                locationLabel.textContent = entry.moduleTitle + ' / ' + (entry.kind === 'lesson' ? 'Lesson ' : 'Assignment ') + entry.number;
+                previousButtons.forEach(function (b) { if (b) b.disabled = index === 0; });
+                nextButtons.forEach(function (b) { if (b) b.disabled = index === entries.length - 1; });
                 try { sessionStorage.setItem(storageKey, entry.key); } catch (e) { }
             }
+
             Array.prototype.forEach.call(modules, function (module, mi) {
                 var moduleId = module.getAttribute('data-module-id') || String(mi);
-                var title = module.querySelector('.student-module-name > span');
+                var titleNode = module.querySelector('.student-module-name > span');
+                var moduleTitle = 'Module ' + (mi + 1) + ': ' + (titleNode ? titleNode.textContent.trim() : 'Course Content');
                 var heading = document.createElement('button');
                 heading.type = 'button';
                 heading.className = 'lms-module-heading';
+                heading.setAttribute('aria-expanded', 'false');
                 var headingName = document.createElement('span');
-                headingName.textContent = 'Module ' + (mi + 1) + ': ' + (title ? title.textContent.trim() : 'Course Content');
+                headingName.textContent = moduleTitle;
                 var arrow = document.createElement('span');
                 arrow.className = 'lms-arrow';
-                arrow.textContent = '⌄';
+                arrow.textContent = '›';
                 heading.appendChild(headingName);
                 heading.appendChild(arrow);
                 var children = document.createElement('div');
                 children.className = 'lms-module-children';
-                heading.addEventListener('click', function () { children.hidden = !children.hidden; arrow.textContent = children.hidden ? '›' : '⌄'; });
+                children.hidden = true;
+                heading.addEventListener('click', function () {
+                    children.hidden = !children.hidden;
+                    heading.setAttribute('aria-expanded', String(!children.hidden));
+                    arrow.textContent = children.hidden ? '›' : '⌄';
+                });
                 navigation.appendChild(heading);
                 navigation.appendChild(children);
+
                 function addItems(selector, kind, labelSelector, symbol) {
                     Array.prototype.forEach.call(module.querySelectorAll(selector), function (node, index) {
                         var key = kind + '-' + moduleId + '-' + (node.getAttribute('data-' + kind + '-id') || index);
@@ -1666,17 +1969,28 @@
                         button.appendChild(mark);
                         button.appendChild(name);
                         children.appendChild(button);
-                        var entry = { key: key, node: node, home: node.parentNode, button: button, children: children };
+                        var entry = {
+                            key: key, node: node, home: node.parentNode, button: button,
+                            children: children, heading: heading, arrow: arrow, moduleTitle: moduleTitle,
+                            kind: kind, number: index + 1
+                        };
+                        var entryIndex = entries.length;
                         entries.push(entry);
-                        button.addEventListener('click', function () { show(entry, button); });
+                        button.addEventListener('click', function () { show(entryIndex); });
                     });
                 }
                 addItems('.student-lesson-item', 'lesson', '.student-lesson-title', '▹');
                 addItems('.student-assignment-card', 'assignment', '.student-assignment-title', '▤');
             });
-            var first = entries.filter(function (x) { return x.key === selectedKey; })[0] || entries[0];
-            if (first) { first.children.hidden = false; show(first, first.button); }
-            else { reading.innerHTML = '<div class="lms-empty-selection">No lessons or assignments are available yet.</div>'; }
+
+            previousButtons.forEach(function (b) { if (b) b.addEventListener('click', function () { show(activeIndex - 1); }); });
+            nextButtons.forEach(function (b) { if (b) b.addEventListener('click', function () { show(activeIndex + 1); }); });
+            var selectedIndex = entries.findIndex(function (x) { return x.key === selectedKey; });
+            if (entries.length) show(selectedIndex >= 0 ? selectedIndex : 0);
+            else {
+                reading.textContent = 'No lessons or assignments are available yet.';
+                previousButtons.concat(nextButtons).forEach(function (b) { if (b) b.disabled = true; });
+            }
         }());
     </script>
 </asp:Content>
