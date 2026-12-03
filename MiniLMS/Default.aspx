@@ -521,19 +521,36 @@
             top: -90px;
             visibility: hidden
         }
+
+        .brand-logo-img {
+            display: block;
+            width: 180px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 680px) {
+            .brand-logo-img {
+                width: 138px;
+            }
+        }
     </style>
+    <link rel="icon" type="image/x-icon" href="Images/Branding/favicon.ico" />
 </head>
 <body>
     <form id="form1" runat="server">
         <header class="header">
-            <div class="wrap header-inner"><a href="#home" class="brand" aria-label="MiniLMS Home"><span class="brand-mark">M</span><span><strong>MiniLMS</strong><small>Learning Management System</small></span></a><nav class="nav" aria-label="Main navigation"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#features">FEATURES</a><a href="#roles">USER ROLES</a><a href="#how-it-works">HOW IT WORKS</a></nav>
+            <div class="wrap header-inner">
+                <a href="#home" class="brand" aria-label="MiniLMS Home">
+                    <img class="brand-logo-img" src="Branding/Images/minilms-horizontal.png" alt="MiniLMS - Learning Management System" /></a><nav class="nav" aria-label="Main navigation"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#features">FEATURES</a><a href="#roles">USER ROLES</a><a href="#how-it-works">HOW IT WORKS</a></nav>
                 <div class="nav-auth"><a class="signin" href='<%= ResolveUrl("~/Account/Login.aspx") %>'>Sign In</a><a class="signup" href='<%= ResolveUrl("~/Account/Register.aspx") %>'>Sign Up</a></div>
             </div>
         </header>
         <main>
             <section class="hero" id="home">
                 <div class="wrap hero-inner">
-                    <div class="hero-copy"><span class="eyebrow">WELCOME TO MINILMS</span><h1>Learning Management System</h1>
+                    <div class="hero-copy">
+                        <span class="eyebrow">WELCOME TO MINILMS</span><h1>Learning Management System</h1>
                         <p>A shared academic space for students, instructors, and administrators. Manage courses, organize lessons, submit assignments, and support learning—all in one place.</p>
                         <div class="hero-links"><a class="button button-primary" href='<%= ResolveUrl("~/Account/Login.aspx") %>'>EXPLORE MINILMS →</a><a class="button button-outline" href="#features">LEARN MORE</a></div>
                     </div>
@@ -597,7 +614,8 @@
             <span id="about" class="anchor-target"></span>
             <section class="section alt" id="features">
                 <div class="wrap">
-                    <div class="section-head"><span class="overline">Platform features</span><h2>Tools That Support the Learning Process</h2>
+                    <div class="section-head">
+                        <span class="overline">Platform features</span><h2>Tools That Support the Learning Process</h2>
                         <p>Core MiniLMS features are organized around the responsibilities of each user.</p>
                     </div>
                     <div class="feature-grid">
@@ -636,7 +654,8 @@
             </section>
             <section class="section" id="roles">
                 <div class="wrap">
-                    <div class="section-head"><span class="overline">Who uses MiniLMS?</span><h2>Designed for the Academic Community</h2>
+                    <div class="section-head">
+                        <span class="overline">Who uses MiniLMS?</span><h2>Designed for the Academic Community</h2>
                         <p>Each role has a dedicated workspace and the tools needed for its responsibilities.</p>
                     </div>
                     <div class="role-grid">
@@ -675,24 +694,28 @@
             </section>
             <section class="section alt" id="how-it-works">
                 <div class="wrap">
-                    <div class="section-head"><span class="overline">How MiniLMS works</span><h2>A Simple, Organized Workflow</h2>
+                    <div class="section-head">
+                        <span class="overline">How MiniLMS works</span><h2>A Simple, Organized Workflow</h2>
                         <p>Course access and learning activities follow a clear role-based process.</p>
                     </div>
                     <div class="workflow">
-                        <div class="step"><span class="step-number">1</span><div>
-                            <h3>Administration</h3>
-                            <p>The administrator manages accounts, maintains courses, and assigns them to users.</p>
+                        <div class="step">
+                            <span class="step-number">1</span><div>
+                                <h3>Administration</h3>
+                                <p>The administrator manages accounts, maintains courses, and assigns them to users.</p>
+                            </div>
                         </div>
+                        <div class="step">
+                            <span class="step-number">2</span><div>
+                                <h3>Course Preparation</h3>
+                                <p>Instructors add learning content and assignments to their assigned courses.</p>
+                            </div>
                         </div>
-                        <div class="step"><span class="step-number">2</span><div>
-                            <h3>Course Preparation</h3>
-                            <p>Instructors add learning content and assignments to their assigned courses.</p>
-                        </div>
-                        </div>
-                        <div class="step"><span class="step-number">3</span><div>
-                            <h3>Learning &amp; Assessment</h3>
-                            <p>Students access assigned courses, submit work, and receive grades and feedback.</p>
-                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span><div>
+                                <h3>Learning &amp; Assessment</h3>
+                                <p>Students access assigned courses, submit work, and receive grades and feedback.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -703,17 +726,20 @@
                         <h2>Access Your MiniLMS Account</h2>
                         <p>Log in to continue to your role-based workspace. New student accounts require administrator approval before access is granted.</p>
                     </div>
-                    <a class="button" href='<%= ResolveUrl("~/Account/Login.aspx") %>'>Log In to MiniLMS →</a></div>
+                    <a class="button" href='<%= ResolveUrl("~/Account/Login.aspx") %>'>Log In to MiniLMS →</a>
+                </div>
             </section>
         </main>
         <footer class="footer">
             <div class="wrap footer-inner">
-                <div><strong>MiniLMS</strong><p>Learning Management System &nbsp; | &nbsp; © <%= DateTime.Now.Year %> MiniLMS</p>
+                <div>
+                    <strong>MiniLMS</strong><p>Learning Management System &nbsp; | &nbsp; © <%= DateTime.Now.Year %> MiniLMS</p>
                 </div>
                 <div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href='<%= ResolveUrl("~/Account/Login.aspx") %>'>Log In</a><a href='<%= ResolveUrl("~/Account/Register.aspx") %>'>Register</a></div>
             </div>
         </footer>
         </main>
+   
     </form>
 </body>
 </html>

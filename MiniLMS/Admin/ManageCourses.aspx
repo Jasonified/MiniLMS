@@ -419,6 +419,50 @@
                 flex-wrap: wrap
             }
         }
+
+        /* Refined course editor: consistent inputs and clearer visual hierarchy */
+        .mc-layout { grid-template-columns: minmax(0, 1.25fr) minmax(410px, .95fr); gap: 22px; }
+        #courseDetailsPanel { border-radius: 16px; border-color: #dbe5f0; box-shadow: 0 12px 34px rgba(19,48,82,.07); }
+        #courseDetailsPanel .mc-panelhead { padding: 23px 25px 20px; background: linear-gradient(135deg,#f7faff 0%,#ffffff 100%); }
+        #courseDetailsPanel .mc-panelhead h2 { font-size: 19px; font-weight: 750; letter-spacing: -.3px; color: #143556; }
+        #courseDetailsPanel .mc-panelhead p { line-height: 1.5; }
+        #courseDetailsPanel .mc-editor { padding: 0 25px 25px; }
+        #courseDetailsPanel .mc-tabs { gap: 24px; margin: 0 0 24px; }
+        #courseDetailsPanel .mc-tab { padding: 17px 2px 14px; font: 600 13px Segoe UI,Arial,sans-serif; transition: color .15s ease; }
+        #courseDetailsPanel .mc-tab.active { border-bottom: 3px solid #1764bc; }
+        #courseDetailsPanel .mc-field { margin-bottom: 19px; }
+        #courseDetailsPanel .mc-field label { font-size: 12px; font-weight: 700; color: #344f6b; margin-bottom: 9px; }
+        #courseDetailsPanel .mc-field input[type=text],
+        #courseDetailsPanel .mc-field textarea,
+        #courseDetailsPanel .mc-field select,
+        #courseDetailsPanel .mc-field input[type=search] {
+            display: block; width: 100%; min-width: 0; max-width: 100%;
+            min-height: 44px; padding: 11px 13px; border: 1px solid #cfdbe9;
+            border-radius: 10px; background: #fff; color: #173653;
+            font: 400 13px/1.5 Segoe UI,Arial,sans-serif;
+            outline: none; box-shadow: 0 1px 2px rgba(20,50,80,.03);
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+        #courseDetailsPanel .mc-field textarea { min-height: 92px; resize: vertical; }
+        #courseDetailsPanel .mc-field input:focus,
+        #courseDetailsPanel .mc-field textarea:focus,
+        #courseDetailsPanel .mc-field select:focus {
+            border-color: #2878cc; box-shadow: 0 0 0 3px rgba(40,120,204,.12);
+        }
+        #courseDetailsPanel .mc-grid2 { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 15px; }
+        #courseDetailsPanel .mc-instructor-assignment { margin-top: 22px; padding: 18px; border-radius: 12px; background: #f7faff; }
+        #courseDetailsPanel .mc-instructor-assignment .mc-field { margin-bottom: 9px; }
+        #courseDetailsPanel .mc-hint { font-size: 12px; line-height: 1.6; }
+        #courseDetailsPanel .mc-footer { gap: 12px; padding-top: 20px; margin-top: 22px; }
+        #courseDetailsPanel .mc-footer .mc-btn { min-height: 44px; font-size: 13px; border-radius: 10px; }
+        #courseDetailsPanel .mc-footer .mc-btn.alt { min-width: 105px; }
+        #courseDetailsPanel .mc-student-list { border-radius: 10px; background: #fcfdff; }
+        @media(max-width:1100px) { .mc-layout { grid-template-columns: 1fr; } }
+        @media(max-width:650px) {
+            #courseDetailsPanel .mc-editor { padding: 0 16px 18px; }
+            #courseDetailsPanel .mc-panelhead { padding: 18px 16px; }
+            #courseDetailsPanel .mc-grid2 { grid-template-columns: 1fr; gap: 0; }
+        }
     </style>
 </asp:Content>
 <asp:Content ID="ManageCoursesMain" ContentPlaceHolderID="MainContent" runat="server">
@@ -482,20 +526,25 @@
                     </div>
                     <div class="mc-tabpane" data-panelpane="details">
                         <div class="mc-field">
-                            <label>Course Title</label><asp:TextBox ID="txtCourseTitle" runat="server" MaxLength="50" />
+                            <label for="<%= txtCourseTitle.ClientID %>">Course Title</label>
+                            <asp:TextBox ID="txtCourseTitle" runat="server" MaxLength="50" CssClass="mc-input" placeholder="Enter course title" />
                         </div>
                         <div class="mc-field">
-                            <label>Description</label><asp:TextBox ID="txtDescription" runat="server" TextMode="MultiLine" Rows="4" />
+                            <label for="<%= txtDescription.ClientID %>">Description</label>
+                            <asp:TextBox ID="txtDescription" runat="server" TextMode="MultiLine" Rows="4" CssClass="mc-input" placeholder="Describe what students will learn in this course" />
                         </div>
                         <div class="mc-field">
-                            <label>Announcement</label><asp:TextBox ID="txtAnnouncement" runat="server" TextMode="MultiLine" Rows="3" />
+                            <label for="<%= txtAnnouncement.ClientID %>">Announcement</label>
+                            <asp:TextBox ID="txtAnnouncement" runat="server" TextMode="MultiLine" Rows="3" CssClass="mc-input" placeholder="Optional course announcement" />
                         </div>
                         <div class="mc-grid2">
                             <div class="mc-field">
-                                <label>Program</label><asp:DropDownList ID="ddlProgram" runat="server" />
+                                <label for="<%= ddlProgram.ClientID %>">Program</label>
+                                <asp:DropDownList ID="ddlProgram" runat="server" CssClass="mc-input" />
                             </div>
                             <div class="mc-field">
-                                <label>Year Level (information only)</label><asp:DropDownList ID="ddlYearLevel" runat="server">
+                                <label for="<%= ddlYearLevel.ClientID %>">Year Level (information only)</label>
+                                <asp:DropDownList ID="ddlYearLevel" runat="server" CssClass="mc-input">
                                     <asp:ListItem Text="Select Year" Value="" />
                                     <asp:ListItem Text="1st Year" Value="1" />
                                     <asp:ListItem Text="2nd Year" Value="2" />
@@ -542,8 +591,8 @@
                     </div>
                     <div class="mc-instructor-assignment">
                         <div class="mc-field">
-                            <label>Assigned Instructor</label>
-                            <asp:DropDownList ID="ddlInstructor" runat="server" />
+                            <label for="<%= ddlInstructor.ClientID %>">Assigned Instructor</label>
+                            <asp:DropDownList ID="ddlInstructor" runat="server" CssClass="mc-input" />
                         </div>
                         <p class="mc-hint">Changing the instructor transfers management of this course's modules and lessons to the newly assigned instructor.</p>
                     </div>

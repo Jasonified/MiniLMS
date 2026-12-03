@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
@@ -13,6 +12,10 @@ namespace MiniLMS
 {
     public partial class SiteMaster : MasterPage
     {
+        // ==========================================
+        // DATABASE CONNECTION
+        // ==========================================
+
         private string ConnectionString
         {
             get
@@ -23,24 +26,49 @@ namespace MiniLMS
             }
         }
 
+        // ==========================================
+        // PAGE LOAD
+        // ==========================================
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Prevent browser caching on protected pages.
+            Response.Cache.SetCacheability(
+                HttpCacheability.NoCache);
+
+            Response.Cache.SetNoStore();
+
+            Response.Cache.SetExpires(
+                DateTime.UtcNow.AddMinutes(-1));
+
+            Response.Cache.SetRevalidation(
+                HttpCacheRevalidation.AllCaches);
+
+            // Verify login session.
             if (Session["UserID"] == null ||
                 Session["Role"] == null)
             {
-                Response.Redirect("~/Account/Login.aspx");
+                Response.Redirect(
+                    "~/Account/Login.aspx", false);
+
+                Context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
             string role = Convert.ToString(Session["Role"]);
 
+            // Only valid roles are allowed.
             if (role != "Admin" &&
                 role != "Instructor" &&
                 role != "Student")
             {
                 Session.Clear();
                 Session.Abandon();
-                Response.Redirect("~/Account/Login.aspx");
+
+                Response.Redirect(
+                    "~/Account/Login.aspx", false);
+
+                Context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
@@ -59,36 +87,81 @@ namespace MiniLMS
             string coursesUrl = "";
             string profileUrl = "";
 
+            // Hide role-specific navigation by default.
             lnkUsers.Visible = false;
+
+            // Admin Reports dropdown.
+            adminReportsMenu.Visible = false;
             lnkActivityLogs.Visible = false;
+            lnkAdminGradeReports.Visible = false;
+            lnkAdminGradeSummary.Visible = false;
+            lnkUserAccountReports.Visible = false;
+
+            // Instructor/Student reports.
+            lnkGradeReports.Visible = false;
+            lnkGradeSummary.Visible = false;
+
             lnkProfileNav.Visible = false;
             lnkProfileDropdown.Visible = true;
 
             switch (role)
             {
+                // ==================================
+                // ADMIN NAVIGATION
+                // ==================================
+
                 case "Admin":
+
                     dashboardUrl =
                         "~/Admin/AdminDashboard.aspx";
 
                     coursesUrl =
                         "~/Admin/ManageCourses.aspx";
 
+                    // Manage Users
                     lnkUsers.NavigateUrl =
                         "~/Admin/ManageUsers.aspx";
 
                     lnkUsers.Visible = true;
 
-                    // Admin-only Activity Logs link.
+                    // Show Reports dropdown.
+                    adminReportsMenu.Visible = true;
+
+                    // Activity Logs
                     lnkActivityLogs.NavigateUrl =
                         "~/Admin/ActivityLogs.aspx";
 
                     lnkActivityLogs.Visible = true;
 
-                    // No Admin profile page available.
+                    // Admin Grade Reports
+                    lnkAdminGradeReports.NavigateUrl =
+                        "~/Admin/GradeReports.aspx";
+
+                    lnkAdminGradeReports.Visible = true;
+
+                    // Admin Course Grade Summary
+                    lnkAdminGradeSummary.NavigateUrl =
+                        "~/Admin/GradeSummary.aspx";
+
+                    lnkAdminGradeSummary.Visible = true;
+
+                    // User Account Reports
+                    lnkUserAccountReports.NavigateUrl =
+                        "~/Admin/UserAccountReports.aspx";
+
+                    lnkUserAccountReports.Visible = true;
+
+                    // Admin has no profile page.
                     lnkProfileDropdown.Visible = false;
+
                     break;
 
+                // ==================================
+                // INSTRUCTOR NAVIGATION
+                // ==================================
+
                 case "Instructor":
+
                     dashboardUrl =
                         "~/Instructor/InstructorDashboard.aspx";
 
@@ -97,9 +170,27 @@ namespace MiniLMS
 
                     profileUrl =
                         "~/Instructor/Profile.aspx";
+
+                    // Instructor Grade Reports
+                    lnkGradeReports.NavigateUrl =
+                        "~/Instructor/GradeReports.aspx";
+
+                    lnkGradeReports.Visible = true;
+
+                    // Instructor Course Grade Summary
+                    lnkGradeSummary.NavigateUrl =
+                        "~/Instructor/GradeSummary.aspx";
+
+                    lnkGradeSummary.Visible = true;
+
                     break;
 
+                // ==================================
+                // STUDENT NAVIGATION
+                // ==================================
+
                 case "Student":
+
                     dashboardUrl =
                         "~/Student/StudentDashboard.aspx";
 
@@ -108,11 +199,22 @@ namespace MiniLMS
 
                     profileUrl =
                         "~/Student/Profile.aspx";
+
+                    // Student Grade Reports
+                    lnkGradeReports.NavigateUrl =
+                        "~/Student/GradeReports.aspx";
+
+                    lnkGradeReports.Visible = true;
+
                     break;
 
                 default:
                     return;
             }
+
+            // ======================================
+            // COMMON NAVIGATION LINKS
+            // ======================================
 
             lnkDashboard.NavigateUrl = dashboardUrl;
             lnkCourses.NavigateUrl = coursesUrl;
@@ -174,6 +276,7 @@ namespace MiniLMS
 
                         Response.Redirect(
                             "~/Account/Login.aspx");
+
                         return;
                     }
 
@@ -235,15 +338,42 @@ namespace MiniLMS
             string currentPath =
                 Request.AppRelativeCurrentExecutionFilePath;
 
+            // Common navigation
             SetActive(lnkDashboard, currentPath);
             SetActive(lnkUsers, currentPath);
             SetActive(lnkCourses, currentPath);
 
-            // Highlight Activity Logs when selected.
+            // Admin report links
             SetActive(lnkActivityLogs, currentPath);
+            SetActive(lnkAdminGradeReports, currentPath);
+            SetActive(lnkAdminGradeSummary, currentPath);
+            SetActive(lnkUserAccountReports, currentPath);
 
+            // Instructor and Student Grade Reports
+            SetActive(lnkGradeReports, currentPath);
+            SetActive(lnkGradeSummary, currentPath);
+
+            // Profile
             SetActive(lnkProfileNav, currentPath);
+
+            // Highlight the Reports dropdown when
+            // viewing an Admin report page.
+            if (adminReportsMenu.Visible)
+            {
+                bool reportActive =
+                    lnkActivityLogs.CssClass == "active" ||
+                    lnkAdminGradeReports.CssClass == "active" ||
+                    lnkAdminGradeSummary.CssClass == "active" ||
+                    lnkUserAccountReports.CssClass == "active";
+
+                adminReportsToggle.Attributes["class"] =
+                    reportActive ? "active" : "";
+            }
         }
+
+        // ==========================================
+        // HIGHLIGHT ACTIVE LINK
+        // ==========================================
 
         private void SetActive(
             HyperLink link,

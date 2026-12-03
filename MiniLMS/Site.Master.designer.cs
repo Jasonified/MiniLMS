@@ -69,6 +69,24 @@ namespace MiniLMS
         protected global::System.Web.UI.WebControls.HyperLink lnkCourses;
 
         /// <summary>
+        /// adminReportsMenu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl adminReportsMenu;
+
+        /// <summary>
+        /// adminReportsToggle control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl adminReportsToggle;
+
+        /// <summary>
         /// lnkActivityLogs control.
         /// </summary>
         /// <remarks>
@@ -76,6 +94,51 @@ namespace MiniLMS
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lnkActivityLogs;
+
+        /// <summary>
+        /// lnkAdminGradeReports control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkAdminGradeReports;
+
+        /// <summary>
+        /// lnkAdminGradeSummary control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkAdminGradeSummary;
+
+        /// <summary>
+        /// lnkUserAccountReports control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkUserAccountReports;
+
+        /// <summary>
+        /// lnkGradeReports control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkGradeReports;
+
+        /// <summary>
+        /// lnkGradeSummary control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkGradeSummary;
 
         /// <summary>
         /// lnkProfileNav control.

@@ -5,6 +5,8 @@ using System.Data.SqlClient;
 using System.Globalization;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Microsoft.Reporting.WebForms;
+using System.Collections.Generic;
 
 namespace MiniLMS.Admin
 {
@@ -116,7 +118,7 @@ WHERE (@Role = '' OR UserRole = @Role)
             }
         }
 
-        protected void btnFilter_Click(object sender, EventArgs e) { CurrentPage = 1; LoadLogs(); }
+        protected void btnFilter_Click(object sender, EventArgs e) { CurrentPage = 1; pnlReport.Visible = false; LoadLogs(); }
         protected void btnReset_Click(object sender, EventArgs e)
         {
             txtSearch.Text = ""; txtFrom.Text = ""; txtTo.Text = "";
@@ -125,5 +127,115 @@ WHERE (@Role = '' OR UserRole = @Role)
         }
         protected void btnPrevious_Click(object sender, EventArgs e) { if (CurrentPage > 1) CurrentPage--; LoadLogs(); }
         protected void btnNext_Click(object sender, EventArgs e) { CurrentPage++; LoadLogs(); }
+
+        // Reports use the same filter values as the GridView, but fetch every matching row.
+        // The SQL stored procedure is read-only and intentionally excludes OldValues/NewValues.
+        private DataTable GetReportData()
+        {
+            DateTime? from, to;
+            if (!TryDate(txtFrom.Text, out from) || !TryDate(txtTo.Text, out to) ||
+                (from.HasValue && to.HasValue && from.Value > to.Value))
+                throw new ArgumentException("Please enter a valid date range.");
+
+            using (var connection = new SqlConnection(ConnectionString))
+            using (var command = new SqlCommand("dbo.EReports_ActivityLogs", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                command.CommandTimeout = 120;
+                command.Parameters.Add("@Role", SqlDbType.VarChar, 20).Value = ddlRole.SelectedValue;
+                command.Parameters.Add("@Action", SqlDbType.VarChar, 50).Value = ddlAction.SelectedValue;
+                command.Parameters.Add("@FromDate", SqlDbType.Date).Value = (object)from ?? DBNull.Value;
+                command.Parameters.Add("@ToDate", SqlDbType.Date).Value = (object)to ?? DBNull.Value;
+                command.Parameters.Add("@Search", SqlDbType.NVarChar, 100).Value = txtSearch.Text.Trim();
+
+                var result = new DataTable();
+                using (var adapter = new SqlDataAdapter(command))
+                    adapter.Fill(result);
+                return result;
+            }
+        }
+
+        private void PrepareReport()
+        {
+            DataTable rows = GetReportData();
+            rvActivityLogs.Reset();
+            rvActivityLogs.ProcessingMode = ProcessingMode.Local;
+            rvActivityLogs.LocalReport.ReportPath =
+                Server.MapPath("~/Reports/ActivityLogsReport.rdlc");
+            rvActivityLogs.LocalReport.DataSources.Clear();
+            rvActivityLogs.LocalReport.DataSources.Add(
+                new ReportDataSource("ActivityLogsDataSet", rows));
+            rvActivityLogs.LocalReport.SetParameters(new[]
+            {
+                new ReportParameter("FilterRole", string.IsNullOrEmpty(ddlRole.SelectedValue) ? "All" : ddlRole.SelectedValue),
+                new ReportParameter("FilterAction", string.IsNullOrEmpty(ddlAction.SelectedValue) ? "All" : ddlAction.SelectedValue),
+                new ReportParameter("FilterDates",
+                    (string.IsNullOrWhiteSpace(txtFrom.Text) ? "Any" : txtFrom.Text) + " to " +
+                    (string.IsNullOrWhiteSpace(txtTo.Text) ? "Any" : txtTo.Text)),
+                new ReportParameter("RecordCount", rows.Rows.Count.ToString(CultureInfo.InvariantCulture))
+            });
+            rvActivityLogs.LocalReport.Refresh();
+        }
+
+        private void ExportReport(string format, string extension, string contentType)
+        {
+            try
+            {
+                PrepareReport();
+                string mimeType, encoding, fileExtension;
+                string[] streams;
+                Warning[] warnings;
+                byte[] bytes = rvActivityLogs.LocalReport.Render(
+                    format, null, out mimeType, out encoding, out fileExtension,
+                    out streams, out warnings);
+                Response.Clear();
+                Response.ContentType = contentType;
+                Response.AddHeader("Content-Disposition",
+                    "attachment; filename=\"MiniLMS_ActivityLogs_" +
+                    DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture) +
+                    "." + extension + "\"");
+                Response.BinaryWrite(bytes);
+                Response.Flush();
+                Context.ApplicationInstance.CompleteRequest();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError("Activity Logs report export failed: " + ex);
+                lblReportMessage.Text = "Unable to export the report. Check the server error log and RDLC configuration.";
+            }
+        }
+
+        protected void btnPreview_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                PrepareReport();
+                pnlReport.Visible = true;
+                lblReportMessage.Text = "";
+            }
+            catch (ArgumentException ex)
+            {
+                pnlReport.Visible = false;
+                lblReportMessage.Text = Server.HtmlEncode(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                pnlReport.Visible = false;
+                System.Diagnostics.Trace.TraceError("Activity Logs preview failed: " + ex);
+                lblReportMessage.Text = "Unable to generate the report. Check the server error log.";
+            }
+        }
+
+        protected void btnPdf_Click(object sender, EventArgs e)
+        {
+            ExportReport("PDF", "pdf", "application/pdf");
+        }
+
+        protected void btnExcel_Click(object sender, EventArgs e)
+        {
+            ExportReport("EXCELOPENXML", "xlsx",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        }
+
     }
 }
